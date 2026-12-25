@@ -1,0 +1,28 @@
+name: onomark
+image: mcp/onomark
+type: server
+meta:
+  category: search
+  tags:
+    - trademark
+    - trademarks
+    - brand
+    - legal
+    - search
+    - intellectual-property
+about:
+  title: ONOMARK
+  description: MCP server for trademark name checks across 9 registers in one call: the US and EU live registers, plus complete or partial ONOMARK-held databases for Canada (1,472,782 records), Singapore (886,531), Brazil (868,800 processes), Chile (335,274), Colombia (49,316), Peru (41,600) and Ecuador (164,947, full gazette history since 2016), each country answered with its own coverage label. Also includes trademark logo checks and EU VAT, IBAN and email validation. Freemium: 25 free trial credits.
+  icon: https://www.google.com/s2/favicons?domain=onomark.com&sz=64
+source:
+  project: https://github.com/infobeingeniis-cpu/onomark-mcp
+  branch: main
+  commit: 4801dc58a6be7a63b28ab13ea6b0ce2f24c84abf
+  dockerfile: Dockerfile
+config:
+  description: Get an ONOMARK API key at https://onomark.com/developers/ (25 free trial credits). Set it as ONOMARK_API_KEY. Contact support@onomark.com for help.
+  secrets:
+    - name: onomark.api_key
+      env: ONOMARK_API_KEY
+      example: YOUR_ONOMARK_API_KEY
+      description: ONOMARK API key. Get one at https://onomark.com/developers/ - includes 25 free trial credits.
